@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T21:42:50.957513+08:00",
+  "updated_at": "2026-12-21T09:26:44.126321+08:00",
   "upstream_history": "git show 780d3b2d:records/ios27-24B119/progress.json",
   "stages": {
     "kernelcache": {
@@ -40,7 +40,7 @@
     "driver_archives": {
       "status": "built",
       "archives": {
-        "marble-boot/libMarbleBoot.a": "f9b8edf67be38e128ae9785039fbc55f5c0f8a8efd8a155b75928934f958fadb",
+        "marble-boot/libMarbleBoot.a": "fff416db2421650853a3bea17e90b2040abbe8ec7d0a1e942109c381c4b2f082",
         "marble-storage/libMarbleStorage.a": "0324724430a3984b81967d5320796f985d97ee72c0e4d8ee643ffac5c9b67b2d",
         "marble-gpu/libMarbleGpu.a": "04f004ff8cdfc60701543f8e4b9df2e39d2267cba0ae004ba8a4cf55627a7d65"
       },
@@ -57,17 +57,18 @@
     "kernel_build": {
       "status": "complete",
       "kernel_native": "/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/kernel.native.macho",
-      "native_sha256": "2b451a1cd06968f8bdcefb226d2410e99b0f3051421f4b1e7792930c8f3cb807"
+      "native_sha256": "fe6649e905b5b15f6cd05053e95bd6d2e9c202172b23e26b82926f6621264faf"
     },
     "prelink": {
-      "status": "failed",
-      "error": "CalledProcessError: Command '['/Volumes/UniXNU-Workspace/marble-unixnu/tools/marble-build/venv/bin/python3', '/Volumes/UniXNU-Workspace/marble-ios27/work/UniXNU-marble/scripts/ios27_prelink.py', '--native', '/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/kernel.native.macho', '--kernelcache', '/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/ipsw/24B119/kernelcache.decompressed', '--reference', '/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf', '--work', '/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/prelink-work', '--out', '/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/prelink-candidate/kernel.fileset.macho']' returned non-zero exit status 1."
+      "status": "complete",
+      "kernel_fileset": "/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/kernel.fileset.macho",
+      "fileset_sha256": "6be9af4b1acd3ff04f7a4b4e5a934d987227ec17170a0ff24a7237f2136f7d11"
     },
     "image": {
       "status": "built",
-      "candidate": "/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/native16k-system26-usb/candidate.json",
-      "image": "/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/native16k-system26-usb/marble_ios27_temporary_boot.img",
-      "image_sha256": "107ef550fce1fc523bb214cb75b0464389ce56bdf5a868bb70e0bcf882989e83"
+      "candidate": "/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/native16k-system51-usb/candidate.json",
+      "image": "/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/native16k-system51-usb/marble_ios27_temporary_boot.img",
+      "image_sha256": "13245419a9c0fcafdbba71d731161046b4c71c21773b89e0513c682b3c9fe332"
     },
     "references": {
       "status": "complete",

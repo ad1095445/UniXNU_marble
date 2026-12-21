@@ -29,7 +29,7 @@ struct Bus {
                 assert(value==0 || value==2);
                 current=value;++updates;
             }else assert(words[l.cmd_msgid/4]==0x108);
-            assert(words[l.cmd_addr/4]==mxc || words[l.cmd_addr/4]==mmcx);
+            assert(words[l.cmd_addr/4]==mxc || words[l.cmd_addr/4]==mmcx || MarbleCameraBcm::allowed(words[l.cmd_addr/4]));
             ++n;words[l.status/4]=busy?0:1;
             words[l.cmd_data/4+1]=(timeout || n==failAck)?issued:issued|complete;
             words[l.cmd_data/4+2]=words[l.cmd_addr/4]==mxc?current:1;
@@ -39,6 +39,14 @@ struct Bus {
 };
 int main(){
     for(unsigned rev:{2u,3u}){
+        for(const auto &resource:MarbleCameraBcm::resources){
+            Bus b(rev);Reply reply;
+            assert(!transfer(b,b.l,resource.address,reply,Op::Raise) && !b.writes);
+            assert(!transfer(b,b.l,resource.address,reply,Op::Release) && !b.writes);
+            assert(!fetch(b,b.l,resource.address+1,reply) && !b.writes);
+            assert(fetch(b,b.l,resource.address,reply) && b.n==1 && !b.updates);
+            assert(b.words[b.l.control/4]==gate && b.words[b.l.cmd_addr/4]==123);
+        }
         for(unsigned i=0;i<7;++i){
             Bus b(rev);auto l=b.l;Reply r;
             if(i==1)b.words[l.status/4]=0;

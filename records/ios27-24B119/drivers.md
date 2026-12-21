@@ -21,7 +21,7 @@
 
 ### marble-boot
 - archive `/Volumes/UniXNU-Workspace/marble-ios27/outputs/UniXNU_marble/ios27_24B119/tree/build/marble-boot/libMarbleBoot.a`
-- objects 187
-- sources 77
-- sha256 `f9b8edf67be38e128ae9785039fbc55f5c0f8a8efd8a155b75928934f958fadb`
+- objects 190
+- sources 80
+- sha256 `fff416db2421650853a3bea17e90b2040abbe8ec7d0a1e942109c381c4b2f082`
 

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause-Patent
 #pragma once
 #include "QcomRpmh.h"
+#include "MarbleCameraBcm.h"
 
 namespace MarbleCameraArc {
 // DRV2, TCS0. The caller holds the shared WCN/touch lock.
@@ -23,7 +24,8 @@ template<class IO> bool transfer(IO &io,const QcomRscLayout &l,unsigned address,
     // The two PHY supplies are also owned by USB and WCN. Never write
     // either supply. Only inspect AP voltage and enable requests.
     if(address!=mxc && (writing || (address!=mmcx && address!=0x41e00 &&
-        address!=0x41e04 && address!=0x42200 && address!=0x42204)))return fail(1);
+        address!=0x41e04 && address!=0x42200 && address!=0x42204 &&
+        !MarbleCameraBcm::allowed(address))))return fail(1);
     const unsigned ctrl=rd(l.control),wait=rd(l.wait_for_cmpl),msg=rd(l.cmd_msgid),addr=rd(l.cmd_addr);
     if((ctrl&~gate) || rd(l.status)!=1 || rd(l.cmd_enable) || (rd(l.irq_status)&1))return fail(2);
     const unsigned data=rd(l.cmd_data);

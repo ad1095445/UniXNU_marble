@@ -127,6 +127,8 @@ def main():
     parser.add_argument('--root', type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, help='Fileset kernel or its debug-screen copy')
+    parser.add_argument('--marble-camera-discovery', action='store_true',
+                        help='Publish torch and rear-camera discovery nodes for RAM desktop testing')
     parser.add_argument('--sensor-only', action='store_true', help='RAM-only pre-mount SLPI capture over resident USB')
     parser.add_argument('--runtime', type=Path, help='24B119 addon and owner trust-cache build directory')
     parser.add_argument('--addon', type=Path)
@@ -413,6 +415,13 @@ def main():
                 'closed-loop': struct.pack('<I', 1)}, [])
     product_node = next(node for node in tree[1] if node[0]['name'] == b'product\0')
     product_node[1].append(haptics)
+    if args.marble_camera_discovery:
+        if args.sensor_only or not args.ram_seed or not args.resident_usb:
+            parser.error('Camera discovery requires the resident USB RAM desktop')
+        if not all(k in kernel.read_bytes() for k in (b'MarbleTorchStep', b'MarbleCameraResource')):
+            parser.error('Camera inventory and torch driver are required')
+        from marble_camera_capabilities import publish
+        publish(tree, apple)
     arm_io = next(node for node in tree[1] if node[0]['name'] == b'arm-io\0')
     arm_io[1].append(({'name': b'bluetooth\0', 'device_type': b'bluetooth\0',
                       'compatible': b'qcom,wcn6855-bt\0',
@@ -496,6 +505,7 @@ def main():
               'enabled_cpu_affinities': affinities,
               'resident_usb_affinity': 0x100 if args.resident_usb else None,
               'hold_rootstage': args.hold_rootstage,
+              'marble_camera_discovery': args.marble_camera_discovery,
               'sensor_only': args.sensor_only, 'system_source': 'none' if args.sensor_only else 'ufs', 'kernel_source': 'boot-image', 'storage_bytes': total,
               'kernel_seed_source': 'ram' if args.ram_seed else 'installed-ufs-window-with-ram-overlay',
               'kernel_overlay_sha256': None if args.ram_seed else digest(out / 'kernel.patch'),

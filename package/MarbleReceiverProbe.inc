@@ -176,7 +176,7 @@ bool cameraReceiverTrial(CameraClockIo &cc,unsigned requested,CameraWindow &gccW
         const bool fabricOn=requested>=7;
         CameraAxiIo axiIo{gccWindow,fabricIo};
         MarbleCameraAxi::Lease<CameraAxiIo> axi(axiIo);
-        const bool trial=requested==9;
+        const bool trial=requested>=9;
         const bool axiOk=!trial || axi.enable();
         if(trial)d[157]=axiOk?2:1;
         const bool fabricOk=axiOk && (!fabricOn || fabric.enable());
@@ -233,5 +233,18 @@ bool cameraReceiverTrial(CameraClockIo &cc,unsigned requested,CameraWindow &gccW
     d[22]=cc.read(0);d[23]=cc.read(4);
     if(!release())return false;
     if(ok)d[0]=10;
+    // Inspect shared bandwidth only after all local clocks and voltage
+    // requests have been restored. TCS0 is still locked, with no active vote.
+    if(requested==10 && ok && d[157]==MarbleCameraAxi::done && d[1]==0x20700 &&
+       marble_camera_bcm[0]==2){
+        MarbleCameraBcm::slots(marble_camera_bcm,[&](unsigned r){return io.read(r);});
+        return MarbleCameraBcm::observe(marble_camera_bcm,
+            [&](unsigned addr,uint32_t &raw,uint32_t &status){
+                Reply r;
+                fetch(io,l,addr,r);
+                raw=r.value;status=r.status;
+                return r.error;
+            });
+    }
     return true;
 }
